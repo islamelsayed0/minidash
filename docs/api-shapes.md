@@ -113,8 +113,8 @@ Raw `who -a` / netstat lines; includes noise rows (`system boot`,
 ## Netdata — `http://<MONITOR_HOST>:<NETDATA_PORT>/api/v1`
 
 **CRITICAL LIMITATION:** `system.cpu` and `system.ram` DO NOT EXIST on this
-box — the mach SMI collector is deliberately disabled (Netdata crashes
-on this platform without that workaround; see the local service notes). Available
+box — the mach SMI collector is deliberately disabled, because on this
+platform Netdata crashes without that workaround. Available
 system charts: `system.load`, `system.uptime`, `system.io`, `system.ipv4`,
 `system.idlejitter`, `mem.swap`, `disk_space./` (+ per-volume, incl.
 `disk_space./Volumes/<BACKUP_VOLUME>`, `disk_space./Volumes/<ARCHIVE_VOLUME>`),
