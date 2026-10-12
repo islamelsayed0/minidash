@@ -1,6 +1,6 @@
 # MiniDash
 
-MiniDash is a read only dashboard for a self hosted homelab. It pulls data from the local collector API and Netdata, then presents the current state in one place: health, security, services, and agent activity.
+MiniDash is a read only dashboard for a self hosted homelab. It pulls data from the local collector API and Netdata, then presents the current state in one place: health, security, services, and the Hermes agent with its scheduled jobs.
 
 This repository contains the dashboard app plus the docs that explain how the stack fits together.
 

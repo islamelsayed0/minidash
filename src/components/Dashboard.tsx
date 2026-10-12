@@ -8,7 +8,7 @@ import { HealthStrip } from "./HealthStrip";
 import { SystemPanel } from "./SystemPanel";
 import { ServicesPanel } from "./ServicesPanel";
 import { SecurityPanel } from "./SecurityPanel";
-import { AgentsPanel } from "./AgentsPanel";
+import { HermesPanel } from "./HermesPanel";
 import { QuickActions } from "./QuickActions";
 
 export function Dashboard() {
@@ -49,7 +49,7 @@ export function Dashboard() {
       <SecurityPanel />
 
       <div className="foot">
-        <AgentsPanel />
+        <HermesPanel />
         <QuickActions />
       </div>
     </div>

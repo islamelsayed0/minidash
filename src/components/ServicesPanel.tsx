@@ -16,8 +16,20 @@ const DISPLAY_NAME: Record<string, string> = {
   deadman: "Dead man switch",
   "update-check": "Update check",
   netdata: "Netdata",
-  gateway: "Gateway",
+  gateway: "Hermes gateway",
+  brain: "Brain sync",
+  desk: "Desk",
+  agentrooms: "Agent Rooms",
+  "email-poller": "Email poller",
+  "email-sender": "Email sender",
 };
+
+function detail(s: ServiceState): string {
+  if (s.pid) return `pid ${s.pid}`;
+  if (s.status === "failed") return `failed · exit ${s.lastExit}`;
+  if (s.status === "stopped") return s.lastExit ? `stopped · exit ${s.lastExit}` : "stopped";
+  return s.status;
+}
 
 function displayName(label: string): string {
   return DISPLAY_NAME[label.slice(label.lastIndexOf(".") + 1)] ?? label;
@@ -43,7 +55,7 @@ export function ServicesPanel() {
           <div className="svc-row" key={s.label}>
             <span className={`svc-dot ${s.status}`} />
             <span className="name">{displayName(s.label)}</span>
-            <span className="pid">{s.pid ? `pid ${s.pid}` : s.status}</span>
+            <span className="pid">{detail(s)}</span>
           </div>
         ))}
         {!services.data && !services.error && <div className="empty-row">Loading…</div>}

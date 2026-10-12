@@ -150,3 +150,26 @@ monitors); its public heartbeat endpoint
 3. **launchd service states** — no API exposes them. v1: MiniDash's own
    Next.js route handler runs read-only `launchctl list` (same machine,
    no collector change).
+
+## Hermes (MiniDash route `/api/hermes`)
+
+Read only. Combines `launchctl list` (PID of `ai.hermes.gateway`) with the
+Hermes job store at `~/.hermes/cron/jobs.json`. Prompts and delivery
+targets are never returned.
+
+```json
+{
+  "gatewayPid": 1234,
+  "jobs": [
+    { "id": "abc123", "name": "Morning News Briefing", "schedule": "0 5 * * *",
+      "lastStatus": "ok", "lastRunAt": "2026-10-12T05:31:52-04:00",
+      "nextRunAt": "2026-10-13T05:30:00-04:00", "failureStreak": 0, "error": null }
+  ]
+}
+```
+
+## Services (MiniDash route `/api/services`)
+
+Each entry carries `lastExit` from `launchctl list`. A scheduled job with no
+PID and a nonzero last exit code reports `status: "failed"` instead of
+`"scheduled"`, so a job that keeps failing is no longer shown as healthy.

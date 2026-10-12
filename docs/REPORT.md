@@ -21,7 +21,7 @@ MiniDash groups the current state into a few practical views:
 - system load, swap, network, and disk pressure
 - auth events, sessions, overlay presence, and listening ports
 - service state from `launchctl`
-- agent activity and audit history
+- the Hermes agent: gateway status plus every scheduled job, its last run, next run and failures
 
 The dashboard is read only. It does not try to manage the stack, restart services, or act as an admin console.
 

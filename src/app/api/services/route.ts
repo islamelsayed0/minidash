@@ -9,44 +9,59 @@ const execFileAsync = promisify(execFile);
 // once stays in history after it is edited out. Set SERVICE_PREFIX in a local env file.
 const PREFIX = process.env.SERVICE_PREFIX ?? "com.example";
 
-// KeepAlive services — expected to hold a PID at all times; a null PID here
-// means the service is actually down.
+// KeepAlive services: expected to hold a PID at all times. A null PID means
+// the service is actually down.
 const PERSISTENT = [
-  `${PREFIX}.ttyd`,
-  `${PREFIX}.homepage`,
-  `${PREFIX}.uptime-kuma`,
+  "ai.hermes.gateway",
   `${PREFIX}.collector-api`,
   "homebrew.mxcl.netdata",
-  "ai.example.gateway", // watched read-only; never restarted/managed (house rule)
+  `${PREFIX}.uptime-kuma`,
+  `${PREFIX}.homepage`,
+  `${PREFIX}.ttyd`,
+  `${PREFIX}.brain`,
+  `${PREFIX}.desk`,
+  `${PREFIX}.agentrooms`,
 ];
 
-// Interval/calendar launchd jobs — a null PID between runs is normal, not down.
+// Interval or calendar launchd jobs: a null PID between runs is normal.
+// A nonzero last exit code means the most recent run failed.
 const SCHEDULED = [
   `${PREFIX}.collector`,
   `${PREFIX}.collector-retention`,
   `${PREFIX}.restic-backup`,
   `${PREFIX}.deadman`,
   `${PREFIX}.update-check`,
+  `${PREFIX}.email-poller`,
+  `${PREFIX}.email-sender`,
 ];
 
 const WATCHED = [...PERSISTENT, ...SCHEDULED];
 
-// Read-only `launchctl list` — no collector or service state is modified.
+// Read only `launchctl list`. Columns: PID, last exit status, label.
 export async function GET() {
   try {
     const { stdout } = await execFileAsync("launchctl", ["list"]);
-    const pidByLabel = new Map<string, number | null>();
+    const seen = new Map<string, { pid: number | null; lastExit: number | null }>();
     for (const line of stdout.split("\n")) {
-      const [pidRaw, , label] = line.split("\t");
-      if (!label || !WATCHED.includes(label.trim())) continue;
-      pidByLabel.set(label.trim(), pidRaw === "-" ? null : Number(pidRaw));
+      const [pidRaw, exitRaw, label] = line.split("\t");
+      const name = label?.trim();
+      if (!name || !WATCHED.includes(name)) continue;
+      const exit = Number(exitRaw);
+      seen.set(name, {
+        pid: pidRaw === "-" ? null : Number(pidRaw),
+        lastExit: Number.isFinite(exit) ? exit : null,
+      });
     }
 
     const services: ServiceState[] = WATCHED.map((label) => {
-      if (!pidByLabel.has(label)) return { label, pid: null, status: "unknown" };
-      const pid = pidByLabel.get(label) ?? null;
-      if (pid) return { label, pid, status: "running" };
-      return { label, pid: null, status: SCHEDULED.includes(label) ? "scheduled" : "stopped" };
+      const row = seen.get(label);
+      if (!row) return { label, pid: null, lastExit: null, status: "unknown" };
+      const { pid, lastExit } = row;
+      if (pid) return { label, pid, lastExit, status: "running" };
+      if (SCHEDULED.includes(label)) {
+        return { label, pid, lastExit, status: lastExit && lastExit !== 0 ? "failed" : "scheduled" };
+      }
+      return { label, pid, lastExit, status: "stopped" };
     });
 
     return Response.json({ services });

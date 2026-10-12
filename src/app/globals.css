@@ -163,43 +163,14 @@ td.who { color: var(--ink); }
 .svc-dot.stopped { background: var(--crit); box-shadow: 0 0 8px 0 rgba(248,113,113,.55); }
 .svc-dot.unknown { background: var(--ink-mute); }
 
-/* ── agents ─────────────────────────────────────────────────── */
-.agent-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.agent-card {
-  display: block; width: 100%; text-align: left; font: inherit; color: inherit;
-  border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px;
-  background: rgba(255,255,255,.015); cursor: pointer;
-  transition: border-color .15s ease, background-color .15s ease;
-}
-.agent-card:hover, .agent-card:focus-visible {
-  border-color: rgba(34,211,238,.4); background: rgba(255,255,255,.035); outline: none;
-}
-.agent-card .name { font-size: 12px; font-weight: 600; color: var(--ink); text-transform: capitalize; }
-.agent-card .stats { display: flex; gap: 14px; margin-top: 6px; font-family: var(--mono); font-size: 11px; color: var(--ink-2); }
-.agent-card .stats b { color: var(--ink); font-weight: 600; }
-.agent-card .idle { color: var(--ink-mute); font-size: 11px; margin-top: 6px; font-family: var(--mono); }
-.agent-card .expand-hint {
-  display: block; margin-top: 8px; font-size: 10px; letter-spacing: .03em;
-  color: var(--ink-mute); transition: color .15s ease;
-}
-.agent-card:hover .expand-hint, .agent-card:focus-visible .expand-hint { color: var(--accent); }
+.svc-dot.failed { background: var(--crit); box-shadow: 0 0 8px 0 rgba(248,113,113,.55); }
 
-/* ── agent audit modal ──────────────────────────────────────── */
-.modal-backdrop {
-  position: fixed; inset: 0; z-index: 50;
-  background: rgba(6,8,10,.65); backdrop-filter: blur(2px);
-  display: flex; align-items: center; justify-content: center; padding: 20px;
+/* ── hermes ─────────────────────────────────────────────────── */
+.hermes-pill {
+  font-family: var(--mono); font-size: 10px; padding: 2px 8px; border-radius: 999px;
 }
-.modal-card { width: 100%; max-width: 580px; max-height: 80vh; display: flex; flex-direction: column; }
-.modal-scroll { max-height: 60vh; }
-.modal-close {
-  margin-left: auto; width: 22px; height: 22px; flex: none;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: none; border: 1px solid var(--border); border-radius: 6px;
-  color: var(--ink-2); font-size: 11px; line-height: 1; cursor: pointer;
-  transition: color .15s ease, border-color .15s ease;
-}
-.modal-close:hover { color: var(--ink); border-color: rgba(34,211,238,.4); }
+.hermes-pill.up { color: var(--good); border: 1px solid rgba(52,211,153,.3); background: rgba(52,211,153,.06); }
+.hermes-pill.down { color: var(--crit); border: 1px solid rgba(248,113,113,.35); background: rgba(248,113,113,.08); }
 
 /* ── quick actions ──────────────────────────────────────────── */
 .stub-row { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -239,5 +210,5 @@ td.who { color: var(--ink); }
 .error-note { color: var(--crit); font-family: var(--mono); font-size: 11px; }
 
 @media (max-width: 860px) {
-  .strip, .main, .security-grid, .foot, .mini-row, .agent-grid { grid-template-columns: 1fr; }
+  .strip, .main, .security-grid, .foot, .mini-row { grid-template-columns: 1fr; }
 }

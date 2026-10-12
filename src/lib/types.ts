@@ -54,22 +54,6 @@ export interface AlertRow {
   message: string;
 }
 
-export interface AgentAuditRow {
-  ts: string;
-  agent: string;
-  tool: string;
-  action: string;
-  success: 0 | 1;
-  duration_ms: number;
-}
-
-export interface AgentSummary {
-  agent: string;
-  last_active: string;
-  calls_today: number;
-  errors_today: number;
-}
-
 export interface BackupStatus {
   status: "SUCCESS" | "FAILURE" | string;
   time: string;
@@ -91,5 +75,22 @@ export interface NetdataSeries {
 export interface ServiceState {
   label: string;
   pid: number | null;
-  status: "running" | "scheduled" | "stopped" | "unknown";
+  lastExit: number | null;
+  status: "running" | "scheduled" | "stopped" | "failed" | "unknown";
+}
+
+export interface HermesJob {
+  id: string;
+  name: string;
+  schedule: string;
+  lastStatus: string | null;
+  lastRunAt: string | null;
+  nextRunAt: string | null;
+  failureStreak: number;
+  error: string | null;
+}
+
+export interface HermesResp {
+  gatewayPid: number | null;
+  jobs: HermesJob[];
 }
