@@ -14,11 +14,10 @@ const PREFIX = process.env.SERVICE_PREFIX ?? "com.example";
 const PERSISTENT = [
   "ai.hermes.gateway",
   `${PREFIX}.collector-api`,
-  "homebrew.mxcl.netdata",
+  "sh.brew.netdata",
   `${PREFIX}.uptime-kuma`,
   `${PREFIX}.homepage`,
   `${PREFIX}.ttyd`,
-  `${PREFIX}.brain`,
   `${PREFIX}.desk`,
   `${PREFIX}.agentrooms`,
 ];

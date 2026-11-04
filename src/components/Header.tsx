@@ -7,6 +7,11 @@ type Status = "good" | "warn" | "crit";
 
 export function Header({ status, statusLabel }: { status: Status; statusLabel: string }) {
   const [now, setNow] = useState<Date | null>(null);
+  const [host, setHost] = useState<{ chip: string; memGB: number; cores: number; macos: string; uptimeH: number } | null>(null);
+
+  useEffect(() => {
+    fetch("/api/host").then((r) => r.json()).then(setHost).catch(() => {});
+  }, []);
 
   useEffect(() => {
     const t = setInterval(() => setNow(new Date()), 1000);
@@ -36,6 +41,11 @@ export function Header({ status, statusLabel }: { status: Status; statusLabel: s
         <b>MINI</b>
         <span className="app">Dash</span>
       </div>
+      {host && (
+        <span className="host-chip" title={`macOS ${host.macos}, up ${host.uptimeH}h`}>
+          {host.chip.replace("Apple ", "")} · {host.memGB} GB · {host.cores} cores · macOS {host.macos}
+        </span>
+      )}
       <div className="head-status">
         <a
           className="home-link"
