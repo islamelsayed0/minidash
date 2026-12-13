@@ -45,6 +45,9 @@ clone runs without pointing at anyone's machine.
 | `NEXT_PUBLIC_BACKUP_VOLUME` | Label of the backup volume to chart, as it appears under `/Volumes` | unset — tile hidden |
 | `NEXT_PUBLIC_ARCHIVE_VOLUME` | Label of the archive volume to chart, as it appears under `/Volumes` | unset — tile hidden |
 
+The default ports are placeholders, not the ports of any real service. Set each
+origin to wherever that service listens on your machine.
+
 The two volume variables are optional. Left unset, the dashboard simply does not render
 those tiles, which is what should happen on a machine that has no such volume attached.
 

@@ -18,7 +18,6 @@ const PERSISTENT = [
   `${PREFIX}.uptime-kuma`,
   `${PREFIX}.homepage`,
   `${PREFIX}.ttyd`,
-  `${PREFIX}.desk`,
   `${PREFIX}.agentrooms`,
 ];
 

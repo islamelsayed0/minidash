@@ -17,7 +17,6 @@ const DISPLAY_NAME: Record<string, string> = {
   "update-check": "Update check",
   netdata: "Netdata",
   gateway: "Hermes gateway",
-  desk: "Desk",
   agentrooms: "Agent Rooms",
   "email-poller": "Email poller",
   "email-sender": "Email sender",
